@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+ <audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5f88a5f0e8.mp3" type="audio/mpeg">
+</audio>
+
+ margin: 0;
+  height: 100vh;
+  background: linear-gradient(#ffe6f0, #fff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+/* floating hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 16px;
+  animation: floatUp linear forwards;
+  opacity: 0.6;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+.box {
+  background: white;
+  padding: 25px;
+  border-radius: 22px;
+  text-align: center;
+  width: 320px;
+  box-shadow: 0 12px 30px rgba(255,155,179,0.4);
+  z-index: 2;
+}
+
+.teddy {
+  font-size: 85px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+button {
+  margin-top: 15px;
+  padding: 11px 24px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg,#ff9bb3,#ff6f91);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+  box-shadow: 0 0 15px rgba(255,155,179,0.8);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+#message {
+  margin-top: 20px;
+  font-family: 'Pacifico', cursive;
+  font-size: 18px;
+  white-space: pre-line;
+  color: #444;
+}
+
+/* Flower animation */
+.flower {
+  position: fixed;
+  top: -20px;
+  font-size: 22px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <div class="teddy">🧸</div>
+  <p>Someone has a message for you 🤍</p>
+  <button onclick="openMsg()">Open Message 💌</button>
+  <div id="message"></div>
+</div>
+
+<script>
+/* ❤️ SAME TEXT — NOT CHANGED ❤️ */
+const text =
+`Hey my love 💗
+
+Just a tiny reminder,
+
+in case you forgot...
+
+Someone out there🥺
+
+smiles because of you,
+
+feels safe because of you,🥺💗
+
+and loves you alot💋
+
+more than words can explain.
+
+That someone is me 🤍.
+
+and i will love you always.🥹🫂💗
+
+Happy 6 month anniversary cutupatutu🥹💋🫂
+
+I choose you.
+Always 💋🫂💗`;
+
+let i = 0;
+
+function openMsg() {
+  document.querySelector("button").style.display = "none";
+  document.getElementById("bgMusic").play();
+  startFlowers();
+  startHearts();
+  const msg = document.getElementById("message");
+
+  const typing = setInterval(() => {
+    msg.textContent += text[i];
+    i++;
+    if (i === text.length) {
+      clearInterval(typing);
+      showFinal();
+    }
+  }, 55);
+}
+ 
+
+function startFlowers() {
+  setInterval(() => {
+    const flower = document.createElement("div");
+    flower.className = "flower";
+    flower.textContent = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 6000);
+  }, 300);
+}
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }, 600);
+}
+</script>
+
+function showFinal() {
+  const final = document.createElement("div");
+  final.style.marginTop = "18px";
+  final.style.fontSize = "20px";
+  final.style.color = "#ff6f91";
+  final.style.fontFamily = "Pacifico, cursive";
+  final.textContent = "Forever with you 🤍💍";
+  document.querySelector(".box").appendChild(final);
+}
+
+</body>
+</html>
